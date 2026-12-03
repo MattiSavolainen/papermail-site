@@ -3,24 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Papermail</title>
-  <meta name="description" content="Papermail is an email and calendar app for macOS, Windows and Linux that keeps your mail on your computer.">
-  <link rel="stylesheet" href="style.css">
+  <title>Papermail: mail and calendar in one app</title>
+  <meta name="description" content="Papermail brings your Gmail, Outlook and iCloud mail and calendars together in one free app for Mac, Windows and Linux. Your mail stays on your computer.">
+  <meta name="theme-color" content="#2fb3f3">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <header class="hero">
+    <svg class="plane" viewBox="128 86 256 323" aria-hidden="true">
+      <path fill="#fff" d="M256 86 128 377l100-21z"/>
+      <path fill="#fff" d="M256 86 384 377l-100-21z"/>
+      <path fill="#d9effb" d="M256 86 228 356l28 52z"/>
+      <path fill="#a6d8f2" d="M256 86 284 356l-28 52z"/>
+    </svg>
+    <nav class="wrap top" aria-label="Main">
+      <a class="brand" href="/"><img src="assets/img/icon.png" alt="" width="72" height="72">Papermail</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Mail and calendar, folded into one.</h1>
+        <p>Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. It’s free.</p>
+        <div class="act">
+          <a class="button" id="main-download" href="/download/mac">Download for Mac</a>
+          <a href="#download">Windows and Linux</a>
+        </div>
+        <p class="beta">Papermail is in beta.</p>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1>Papermail</h1>
-    <p class="lede">An email and calendar app for macOS, Windows and Linux.</p>
+    <div class="wrap lift">
+      <div class="window"><img src="assets/img/mail.webp" width="2800" height="1640" alt="Papermail’s inbox with mail from three accounts, and the day’s calendar on the right." fetchpriority="high"></div>
+    </div>
 
-    <p>Papermail reads and sends mail for Gmail, Outlook and iCloud accounts. It talks to your mail provider directly from your computer and stores your mail there, in a local database.</p>
-    <p>Papermail has no server that stores or reads your mail. Nobody but you and your mail provider handles it, unless you switch on AI features with your own AI provider key. Remote images can load through Papermail's image relay, so senders don't see your IP address; the <a href="privacy.html">privacy policy</a> explains what it receives.</p>
+    <section class="section">
+      <div class="wrap day">
+        <div class="text">
+          <h2>Your week is one key away.</h2>
+          <p>Press 2 and the week opens over your mail, with every account’s calendars in it. Drag a meeting to move it, or drag its edge to make it longer.</p>
+          <p>When an invitation arrives, answer it from the email. A reminder card shows Join when the call is about to start.</p>
+        </div>
+        <div class="shot"><div class="window"><img src="assets/img/week.webp" width="2480" height="1560" loading="lazy" alt="Papermail’s week view with work, private and family calendars."></div></div>
+      </div>
+    </section>
 
-    <h2>Gmail access</h2>
-    <p>When you add a Gmail account, Google asks you to let Papermail read, organise and send your mail. Papermail needs these permissions to show your inbox, archive and label conversations, mark them read, and send replies. Calendar and Google Drive permissions are asked for only when you first use those features; the <a href="privacy.html">privacy policy</a> lists each one.</p>
+    <section class="pick">
+      <div class="wrap grid">
+        <div class="window"><img src="assets/img/pick.webp" width="1960" height="1014" loading="lazy" alt="The page where someone picks a time: a month, the free times on one day, and a field for their email address."></div>
+        <div class="text">
+          <h2>Let people pick a time.</h2>
+          <p>Type <span class="key">/</span> in an email and choose Share free times. The times go in as buttons, shown to the reader in their own time zone.</p>
+          <p>When someone you emailed picks a free one, Papermail adds the meeting to your calendar and invites them. If you’re busy by then, it asks you first.</p>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      <a href="privacy.html">Privacy policy</a>
-    </footer>
+    <section class="section">
+      <div class="wrap private">
+        <div class="text">
+          <h2>Your mail stays on your computer.</h2>
+          <p>Papermail talks straight to your mail provider. No Papermail server stores or reads your mail. The <a href="privacy.html">privacy policy</a> lists every service it uses.</p>
+        </div>
+        <dl>
+          <div><dt>Tracking pixels are removed</dt><dd>Senders use hidden images to learn when you open an email. A shield beside the date shows how many Papermail took out.</dd></div>
+          <div><dt>Senders don’t see your IP address</dt><dd>Images load through Papermail’s relay, so a sender can’t tell where you are. You can turn this off.</dd></div>
+          <div><dt>AI is off until you set it up</dt><dd>Sorting, translation and Ask work with your own key from a provider you choose. Each one you leave off sends nothing.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="get" id="download">
+      <div class="wrap">
+        <h2>Download Papermail</h2>
+        <p>It’s free, and it updates itself. Other mail servers work too, if they offer IMAP.</p>
+        <div class="files">
+          <div><h3>Mac</h3><p>Apple chip (M1 or newer)</p><a class="button" href="/download/mac">Download for Mac</a></div>
+          <div><h3>Windows</h3><p>64-bit, Intel or AMD</p><a class="button" href="/download/windows">Download for Windows</a></div>
+          <div><h3>Linux</h3><p>64-bit, Ubuntu 22.04 or newer</p><a class="button" href="/download/deb">Download .deb</a><p class="also"><a href="/download/appimage">AppImage</a> for other distributions</p></div>
+        </div>
+        <div class="know">
+          <p><strong>Windows shows a warning.</strong> The installer isn’t signed yet, so SmartScreen stops it the first time. Choose More info, then Run anyway.</p>
+          <p><strong>Google may show one too.</strong> Google hasn’t reviewed Papermail yet, and it lets a limited number of people sign in until it has.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer><div class="wrap"><span>Papermail</span><a href="privacy.html">Privacy</a></div></footer>
+  <script>
+    (function () {
+      var ua = navigator.userAgent, b = document.getElementById('main-download');
+      if (/Windows/.test(ua)) { b.href = '/download/windows'; b.textContent = 'Download for Windows'; b.nextElementSibling.textContent = 'Mac and Linux'; }
+      else if (/Linux/.test(ua) && !/Android/.test(ua)) { b.href = '/download/deb'; b.textContent = 'Download for Linux'; b.nextElementSibling.textContent = 'Mac and Windows'; }
+      else if (/iPhone|iPad|Android/.test(ua)) { b.href = '#download'; b.textContent = 'See the downloads'; b.nextElementSibling.remove(); }
+    })();
+  </script>
 </body>
 </html>
