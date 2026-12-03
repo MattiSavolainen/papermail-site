@@ -81,6 +81,18 @@ img { display: block; max-width: 100%; height: auto; }
 .files .button { width: 100%; justify-content: center; padding-inline: 1rem; margin-top: 1.25rem; background: var(--sky); color: var(--deep); }
 .files .button:hover { background: var(--pale); }
 .files .also { margin-top: 0.5rem; }
+/* The visitor's system first, at full size; the others as a short list beside it. */
+.files.picked { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.picked > div > h3 { font-size: 1.875rem; }
+.picked > [data-os] .button { min-height: 4rem; font-size: 1.25rem; }
+.rest [data-os] { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; padding-block: 1.125rem; }
+.rest h3 + [data-os] { margin-top: 0.5rem; }
+.rest [data-os] + [data-os] { border-top: 1px solid #555a5d; }
+.rest [data-os] h3 { font-size: 1.25rem; }
+.rest [data-os] p { grid-column: 1; margin-top: 0.125rem; }
+.rest .button { grid-area: 1 / 2 / span 2; align-self: center; width: auto; min-height: 2.75rem; margin: 0; padding: 0; border-radius: 0.25rem; background: none; color: #fff; font-size: 1.0625rem; text-decoration: underline; text-decoration-thickness: 1px; }
+.rest .button:hover { background: none; text-decoration-thickness: 2px; }
+.rest [data-os] .also { grid-column: 1 / -1; }
 .know { margin-top: 3rem; max-width: 46rem; color: #d4d8da; font-size: 1.0625rem; }
 .know strong { color: #fff; }
 .know p + p { margin-top: 0.875rem; }
@@ -102,7 +114,7 @@ footer span { margin-right: auto; }
 @media (max-width: 52rem) {
   .day, .pick .grid, .private { grid-template-columns: minmax(0, 1fr); }
   .pick .text { order: -1; }
-  .files { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .files, .files.picked { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .files > div { padding: 1.5rem 0; }
   .files > div + div { border-top: 1px solid #555a5d; }
   .files > div + div::before { content: none; }

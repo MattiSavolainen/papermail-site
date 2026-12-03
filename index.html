@@ -35,7 +35,7 @@
         <p>Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. It’s free.</p>
         <div class="act">
           <a class="button" id="main-download" href="/download/mac">Download for Mac</a>
-          <a class="link" href="#download">Windows and Linux</a>
+          <a class="link" href="#download">Other versions</a>
         </div>
         <p class="beta">Papermail is in beta.</p>
       </div>
@@ -88,9 +88,9 @@
         <h2>Download Papermail</h2>
         <p>It’s free, and it updates itself. Other mail servers work too, if they offer IMAP.</p>
         <div class="files">
-          <div><h3>Mac</h3><p>Apple chip (M1 or newer)</p><a class="button" href="/download/mac">Download for Mac</a></div>
-          <div><h3>Windows</h3><p>64-bit, Intel or AMD</p><a class="button" href="/download/windows">Download for Windows</a></div>
-          <div><h3>Linux</h3><p>64-bit, Ubuntu 22.04 or newer</p><a class="button" href="/download/deb">Download for Linux</a><p class="also">A .deb file. Or get the <a class="link" href="/download/appimage">AppImage</a></p></div>
+          <div data-os="mac"><h3>Mac</h3><p>Apple chip (M1 or newer)</p><a class="button" href="/download/mac">Download for Mac</a></div>
+          <div data-os="windows"><h3>Windows</h3><p>64-bit, Intel or AMD</p><a class="button" href="/download/windows">Download for Windows</a></div>
+          <div data-os="linux"><h3>Linux</h3><p>64-bit, Ubuntu 22.04 or newer</p><a class="button" href="/download/deb">Download for Linux</a><p class="also">A .deb file. Or get the <a class="link" href="/download/appimage">AppImage</a></p></div>
         </div>
         <div class="know">
           <p><strong>Windows shows a warning.</strong> The installer isn’t signed yet, so SmartScreen stops it the first time. Choose More info, then Run anyway.</p>
@@ -102,11 +102,19 @@
 
   <footer><div class="wrap"><span>Papermail is made by Matti Savolainen.</span><a class="link" href="whats-new.html">What’s new</a><a class="link" href="privacy.html">Privacy</a><a class="link" href="terms.html">Terms</a></div></footer>
   <script>
+    // Leads with the visitor's own system. Without a match (a phone, say), all three stay side by side.
     (function () {
-      var ua = navigator.userAgent, b = document.getElementById('main-download');
-      if (/Windows/.test(ua)) { b.href = '/download/windows'; b.textContent = 'Download for Windows'; b.nextElementSibling.textContent = 'Mac and Linux'; }
-      else if (/Linux/.test(ua) && !/Android/.test(ua)) { b.href = '/download/deb'; b.textContent = 'Download for Linux'; b.nextElementSibling.textContent = 'Mac and Windows'; }
-      else if (/iPhone|iPad|Android/.test(ua)) { b.href = '#download'; b.textContent = 'See the downloads'; b.nextElementSibling.remove(); }
+      var ua = navigator.userAgent, b = document.getElementById('main-download'), other = b.nextElementSibling;
+      // An iPad calls itself a Mac, but has a touch screen.
+      var mobile = /iPhone|iPad|Android|Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var os = mobile || /CrOS/.test(ua) ? '' : /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : '';
+      if (!os) { b.href = '#download'; b.textContent = 'See the downloads'; other.remove(); return; }
+      var files = document.querySelector('.files'), mine = files.querySelector('[data-os="' + os + '"]'), button = mine.querySelector('.button');
+      b.href = button.href; b.textContent = button.textContent; other.textContent = 'Other versions';
+      var rest = document.createElement('div'), title = document.createElement('h3');
+      title.textContent = 'Other versions'; rest.className = 'rest'; rest.append(title);
+      files.querySelectorAll('[data-os]').forEach(function (el) { if (el !== mine) { rest.append(el); } });
+      files.append(rest); files.classList.add('picked');
     })();
   </script>
 </body>
