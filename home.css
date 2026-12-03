@@ -16,7 +16,7 @@ body { margin: 0; background: var(--paper); color: var(--deep); font: 400 1.125r
 ::selection { background: var(--pale); color: var(--deep); }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
-h1 { font-size: clamp(2.75rem, 7.4vw, 5.75rem); }
+h1 { max-width: 8.5em; font-size: clamp(2.75rem, 7.4vw, 5.75rem); }
 h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
