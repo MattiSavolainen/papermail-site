@@ -6,11 +6,16 @@
   <title>Papermail: mail and calendar in one app</title>
   <meta name="description" content="Papermail brings your Gmail, Outlook and iCloud mail and calendars together in one free app for Mac, Windows and Linux. Your mail stays on your computer.">
   <meta name="theme-color" content="#2fb3f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Papermail: mail and calendar in one app">
+  <meta property="og:description" content="Gmail, Outlook and iCloud in one free app for Mac, Windows and Linux.">
   <link rel="icon" href="assets/img/icon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="hero">
     <svg class="plane" viewBox="128 86 256 323" aria-hidden="true">
       <path fill="#fff" d="M256 86 128 377l100-21z"/>
@@ -20,8 +25,8 @@
     </svg>
     <nav class="wrap top" aria-label="Main">
       <a class="brand" href="/"><img src="assets/img/icon.png" alt="" width="72" height="72">Papermail</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="#download">Download</a>
+      <a class="link" href="privacy.html">Privacy</a>
+      <a class="link" href="#download">Download</a>
     </nav>
     <div class="wrap">
       <div class="hero-copy">
@@ -29,14 +34,14 @@
         <p>Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. It’s free.</p>
         <div class="act">
           <a class="button" id="main-download" href="/download/mac">Download for Mac</a>
-          <a href="#download">Windows and Linux</a>
+          <a class="link" href="#download">Windows and Linux</a>
         </div>
         <p class="beta">Papermail is in beta.</p>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <div class="wrap lift">
       <div class="window"><img src="assets/img/mail.webp" width="2800" height="1640" alt="Papermail’s inbox with mail from three accounts, and the day’s calendar on the right." fetchpriority="high"></div>
     </div>
@@ -45,7 +50,7 @@
       <div class="wrap day">
         <div class="text">
           <h2>Your week is one key away.</h2>
-          <p>Press 2 and the week opens over your mail, with every account’s calendars in it. Drag a meeting to move it, or drag its edge to make it longer.</p>
+          <p>Press <span class="key">2</span> and the week opens over your mail, with every account’s calendars in it. Drag a meeting to move it, or drag its edge to make it longer.</p>
           <p>When an invitation arrives, answer it from the email. A reminder card shows Join when the call is about to start.</p>
         </div>
         <div class="shot"><div class="window"><img src="assets/img/week.webp" width="2480" height="1560" loading="lazy" alt="Papermail’s week view with work, private and family calendars."></div></div>
@@ -54,7 +59,7 @@
 
     <section class="pick">
       <div class="wrap grid">
-        <div class="window"><img src="assets/img/pick.webp" width="1960" height="1014" loading="lazy" alt="The page where someone picks a time: a month, the free times on one day, and a field for their email address."></div>
+        <div class="window"><picture><source media="(max-width: 34rem)" srcset="assets/img/pick-phone.webp" width="708" height="726"><img src="assets/img/pick.webp" width="1916" height="970" loading="lazy" alt="The page where someone picks a time, with the free times on one day and a field for their email address."></picture></div>
         <div class="text">
           <h2>Let people pick a time.</h2>
           <p>Type <span class="key">/</span> in an email and choose Share free times. The times go in as buttons, shown to the reader in their own time zone.</p>
@@ -84,7 +89,7 @@
         <div class="files">
           <div><h3>Mac</h3><p>Apple chip (M1 or newer)</p><a class="button" href="/download/mac">Download for Mac</a></div>
           <div><h3>Windows</h3><p>64-bit, Intel or AMD</p><a class="button" href="/download/windows">Download for Windows</a></div>
-          <div><h3>Linux</h3><p>64-bit, Ubuntu 22.04 or newer</p><a class="button" href="/download/deb">Download .deb</a><p class="also"><a href="/download/appimage">AppImage</a> for other distributions</p></div>
+          <div><h3>Linux</h3><p>64-bit, Ubuntu 22.04 or newer</p><a class="button" href="/download/deb">Download for Linux</a><p class="also">A .deb file. Or get the <a class="link" href="/download/appimage">AppImage</a></p></div>
         </div>
         <div class="know">
           <p><strong>Windows shows a warning.</strong> The installer isn’t signed yet, so SmartScreen stops it the first time. Choose More info, then Run anyway.</p>
@@ -94,7 +99,7 @@
     </section>
   </main>
 
-  <footer><div class="wrap"><span>Papermail</span><a href="privacy.html">Privacy</a></div></footer>
+  <footer><div class="wrap"><span>Papermail</span><a class="link" href="privacy.html">Privacy</a></div></footer>
   <script>
     (function () {
       var ua = navigator.userAgent, b = document.getElementById('main-download');
