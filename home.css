@@ -128,10 +128,6 @@ footer span { margin-right: auto; }
   .wrap { width: calc(100% - 2.5rem); }
   .top { gap: 1.25rem; }
   .act .button { width: 100%; justify-content: center; }
-  /* Pictures stay readable: the window runs off the right edge. */
-  .lift .window, .day .window { width: 46rem; max-width: none; }
-  .lift .window img, .day .window img { width: 46rem; max-width: none; }
-  .lift, .day .shot { overflow: visible; }
 }
 @media (max-width: 22rem) {
   .top { gap: 0.875rem; }
