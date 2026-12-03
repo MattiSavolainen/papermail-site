@@ -72,35 +72,40 @@ img { display: block; max-width: 100%; height: auto; }
 .get { background: var(--deep); color: #fff; clip-path: polygon(0 clamp(2rem, 5vw, 5rem), 100% 0, 100% 100%, 0 100%); padding-block: clamp(8rem, 14vw, 12rem) clamp(4rem, 7vw, 6rem); }
 .get :focus-visible { outline-color: var(--pale); }
 .get h2 + p { margin-top: 1.25rem; max-width: 36rem; color: #d4d8da; }
-.files { margin-top: 2.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #555a5d; }
-.files > div { padding: 1.75rem 1.75rem 0.5rem 0; }
-.files > div + div { padding-left: 1.75rem; border-left: 1px solid #555a5d; }
+.files { margin-top: 2.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem; border-top: 1px solid #555a5d; }
+.files > div { position: relative; padding: 1.75rem 0 0.5rem; }
+/* Drawn in the middle of the gap, so the three columns stay the same width. */
+.files > div + div::before { content: ""; position: absolute; inset: 0 auto 0 -2rem; width: 1px; background: #555a5d; }
 .files h3 { font-size: 1.625rem; letter-spacing: -0.02em; line-height: 1.2; }
 .files p { margin-top: 0.375rem; color: #d4d8da; font-size: 1.0625rem; }
-.files .button { margin-top: 1.25rem; background: var(--sky); color: var(--deep); }
+.files .button { width: 100%; justify-content: center; padding-inline: 1rem; margin-top: 1.25rem; background: var(--sky); color: var(--deep); }
 .files .button:hover { background: var(--pale); }
 .files .also { margin-top: 0.5rem; }
 .know { margin-top: 3rem; max-width: 46rem; color: #d4d8da; font-size: 1.0625rem; }
 .know strong { color: #fff; }
 .know p + p { margin-top: 0.875rem; }
 
-footer { background: var(--deep); color: #d4d8da; padding-block: 0 2.5rem; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid #555a5d; font-size: 1rem; }
+/* Up a pixel: the section above is clipped, and its soft edge would show as a line. */
+footer { position: relative; margin-top: -1px; background: var(--deep); color: #d4d8da; padding-block: 0 2.5rem; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid #555a5d; font-size: 1rem; }
 footer span { margin-right: auto; }
 
 @media (max-width: 75rem) {
   .plane { width: 34vw; top: 7rem; right: 0.5rem; }
 }
 @media (max-width: 62rem) {
+  .files { gap: 2.5rem; }
+  .files > div + div::before { left: -1.25rem; }
   .plane { width: 27vw; }
   .hero-copy > p:not(.beta) { max-width: min(33rem, 56vw); }
 }
 @media (max-width: 52rem) {
   .day, .pick .grid, .private { grid-template-columns: minmax(0, 1fr); }
   .pick .text { order: -1; }
-  .files { grid-template-columns: minmax(0, 1fr); }
-  .files > div, .files > div + div { padding: 1.5rem 0; border-left: 0; }
+  .files { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .files > div { padding: 1.5rem 0; }
   .files > div + div { border-top: 1px solid #555a5d; }
+  .files > div + div::before { content: none; }
   .plane { right: 0.5rem; top: 11rem; width: 24vw; }
 }
 @media (max-width: 34rem) {
