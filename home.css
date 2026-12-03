@@ -38,9 +38,9 @@ img { display: block; max-width: 100%; height: auto; }
 .button:hover { background: #444444; }
 .button:active { transform: translateY(1px); }
 
-/* The sky, with a paper plane's facets crossing it. */
+/* The sky, with a paper plane flying up across it. */
 .hero { position: relative; isolation: isolate; background: var(--sky); padding-bottom: clamp(9rem, 24vw, 21rem); overflow: hidden; }
-.plane { position: absolute; z-index: -1; right: calc((100vw - 74rem) / 2 - 10.5rem); top: 1rem; width: min(38rem, 48vw); transform: rotate(38deg); }
+.plane { position: absolute; z-index: -1; right: calc((100vw - 74rem) / 2); top: 9rem; width: 29rem; }
 .hero-copy { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4rem); max-width: 52rem; }
 .hero-copy > p:not(.beta) { margin-top: 1.5rem; max-width: 33rem; font-size: 1.3125rem; line-height: 1.45; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
@@ -102,12 +102,12 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 
 footer span { margin-right: auto; }
 
 @media (max-width: 75rem) {
-  .plane { width: 34vw; top: 7rem; right: 0.5rem; }
+  .plane { width: 34vw; top: 9rem; right: 1.5rem; }
 }
 @media (max-width: 62rem) {
   .files { gap: 2.5rem; }
   .files > div + div::before { left: -1.25rem; }
-  .plane { width: 27vw; }
+  .plane { width: 28vw; }
   .hero-copy > p:not(.beta) { max-width: min(33rem, 56vw); }
 }
 @media (max-width: 52rem) {
@@ -117,10 +117,10 @@ footer span { margin-right: auto; }
   .files > div { padding: 1.5rem 0; }
   .files > div + div { border-top: 1px solid #555a5d; }
   .files > div + div::before { content: none; }
-  .plane { right: 0.5rem; top: 11rem; width: 24vw; }
+  .plane { top: 11rem; width: 25vw; }
 }
 @media (max-width: 34rem) {
-  .plane { top: auto; bottom: calc(clamp(9rem, 24vw, 21rem) + 1.25rem); right: 1.75rem; width: 3.75rem; }
+  .plane { top: auto; bottom: calc(clamp(9rem, 24vw, 21rem) + 1.25rem); right: 1.25rem; width: 5rem; }
   .beta { max-width: 12rem; }
   .hero-copy > p:not(.beta) { max-width: none; }
   .pick .window { padding-bottom: 0.75rem; background: #fff; }

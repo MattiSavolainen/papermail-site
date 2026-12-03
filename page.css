@@ -1,6 +1,6 @@
 /* What's new, Privacy and Terms: the home page's header, smaller, over plain reading text. */
 .sheet { position: relative; isolation: isolate; overflow: hidden; background: var(--sky); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - clamp(1rem, 3vw, 2.5rem))); }
-.sheet .plane { width: 12rem; top: 3.5rem; right: max(1.5rem, (100vw - 74rem) / 2 + 2rem); }
+.sheet .plane { width: min(13rem, 18vw); top: 6.25rem; right: max(1.5rem, (100vw - 74rem) / 2); }
 .sheet h1 { max-width: none; padding-top: clamp(1.5rem, 4vw, 3rem); font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
 .sheet .lede { margin-top: 1rem; max-width: 33rem; font-size: 1.25rem; line-height: 1.45; }
 
@@ -29,7 +29,7 @@
 .what li + li { margin-top: 0.75rem; }
 
 @media (max-width: 52rem) {
-  .sheet .plane { width: 7rem; top: 4.75rem; right: 1.5rem; }
+  .sheet .plane { width: 8rem; top: 6.25rem; right: 1.5rem; }
   .release { grid-template-columns: minmax(0, 1fr); }
   .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.875rem; }
   .when time { margin-top: 0; }
