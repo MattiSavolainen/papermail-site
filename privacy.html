@@ -5,14 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Papermail privacy policy</title>
   <meta name="description" content="What Papermail accesses, where it stores it, and who else sees it.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#2fb3f3">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="page.css">
 </head>
 <body>
-  <main>
-    <h1>Privacy policy</h1>
-    <p class="lede">Last updated 1 December 2026</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sheet">
+    <svg class="plane" viewBox="128 86 256 323" aria-hidden="true">
+      <path fill="#fff" d="M256 86 128 377l100-21z"/>
+      <path fill="#fff" d="M256 86 384 377l-100-21z"/>
+      <path fill="#d9effb" d="M256 86 228 356l28 52z"/>
+      <path fill="#a6d8f2" d="M256 86 284 356l-28 52z"/>
+    </svg>
+    <nav class="wrap top" aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="" width="72" height="72">Papermail</a>
+      <a class="link" href="whats-new.html">What’s new</a>
+      <a class="link" href="index.html#download">Download</a>
+    </nav>
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      <p class="lede">Last updated 3 December 2026</p>
+    </div>
+  </header>
 
-    <p>Papermail is an email and calendar app for macOS, Windows and Linux. It runs on your computer and keeps your mail there, so the developer never receives your mail, your contacts or your sign-in details. The one service Papermail runs itself is an image relay, described under <a href="#others">Who else sees your data</a>.</p>
+  <main id="main" class="wrap prose">
+    <p>Papermail is an email and calendar app for macOS, Windows and Linux. It runs on your computer and keeps your mail there. Its maker doesn’t receive your mail, your contacts or your sign-in details. Papermail runs two services of its own, both on Cloudflare: an <a href="#relay">image relay</a> and the <a href="#times">pick a time page</a>.</p>
 
     <h2>What Papermail accesses</h2>
     <p>For a Google account, Papermail asks Google for these permissions. The first two come with adding the account; each of the others is asked for the first time you use the feature that needs it.</p>
@@ -26,45 +47,60 @@
     </ul>
     <p>For a Microsoft account, Papermail asks Microsoft for:</p>
     <ul>
-      <li><strong>Mail over IMAP and SMTP</strong> (<code>IMAP.AccessAsUser.All</code>, <code>SMTP.Send</code>): to download, organise and send your mail.</li>
+      <li><strong>Mail over IMAP and SMTP</strong> (<code>IMAP.AccessAsUser.All</code>, <code>SMTP.Send</code>): to download, organize and send your mail.</li>
       <li><strong>Calendars</strong> (<code>Calendars.ReadWrite</code>): when you connect your Outlook calendar.</li>
       <li><strong>OneDrive</strong> (<code>Files.ReadWrite</code>): when you send a large attachment as a link. Microsoft grants this for your whole OneDrive; Papermail only uploads to a Papermail folder and makes a link to each file it uploads.</li>
     </ul>
+    <p>Microsoft also tells Papermail your address, and keeps you signed in until you remove the account.</p>
     <p>iCloud accounts use an app-specific password you create at Apple, for mail and for iCloud Calendar.</p>
     <p>You can also connect a Google Drive or OneDrive only for large attachments, with no mail account there. That sign-in asks for the same file permission as above and your address, and nothing of your mail.</p>
 
     <h2>Where your data is stored</h2>
     <ul>
-      <li>Messages, attachments, calendar events and the search index live in a database on your computer.</li>
-      <li>Sign-in tokens, passwords and your AI provider key live in your system's credential store: the Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux.</li>
+      <li>Messages, attachments, calendar events, the search index and what AI wrote about your mail (categories, summaries and translations) are kept in Papermail’s data folder on your computer.</li>
+      <li>Sign-in tokens, passwords and your AI provider key are kept in your system’s credential store: the Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux.</li>
     </ul>
-    <p>Removing an account in Papermail deletes its local mail and its stored sign-in, and for Google asks Google to revoke Papermail's access. Your mail itself stays with your provider.</p>
+    <p>Removing an account in Papermail deletes its local mail and its stored sign-in, and for Google asks Google to revoke Papermail’s access. Your mail itself stays with your provider.</p>
 
     <h2 id="others">Who else sees your data</h2>
     <p><strong>Your mail and calendar provider</strong> (Google, Microsoft or Apple), as it always does.</p>
-    <p><strong>Papermail's image relay.</strong> With "Hide your IP address" on (Settings &gt; Privacy, on by default), remote images in an email load through a relay that runs on Cloudflare. The relay receives each image's address and fetches the image without cookies or a referrer, so the sender sees Cloudflare's address instead of yours. Cloudflare keeps a copy of each image for up to 24 hours. The relay itself stores no record of who asked for what; Cloudflare carries the traffic under <a href="https://www.cloudflare.com/privacypolicy/">its own privacy policy</a>. With the switch off, images you load come straight from the sender's server.</p>
-    <p><strong>Files you send as links</strong> can be opened by anyone with the link, or by people in your organisation if you choose that.</p>
+    <p id="relay"><strong>Papermail’s image relay.</strong> With "Hide your IP address" on (Settings &gt; Privacy, on by default), remote images in an email load through a relay that runs on Cloudflare. The relay receives each image’s address and fetches the image without cookies or a referrer, so the sender sees Cloudflare’s address instead of yours. Cloudflare keeps a copy of each image for up to 24 hours. The relay counts requests per IP address to stop abuse, and stores no record of who asked for what. Cloudflare carries the traffic under <a href="https://www.cloudflare.com/privacypolicy/">its own privacy policy</a>. With the switch off, images you load come straight from the sender’s server.</p>
+    <p><strong>Files you send as links</strong> can be opened by anyone with the link, or only by people in your organization when its OneDrive allows nothing wider.</p>
     <p><strong>Calendar subscriptions.</strong> A calendar you subscribe to by link is downloaded from that address, which sees your IP address.</p>
-    <p><strong>Updates.</strong> Papermail checks GitHub for a newer version and downloads it from there. GitHub sees your IP address, as with any download.</p>
+    <p><strong>Updates.</strong> Papermail asks GitHub every hour for a newer version and downloads it from there. GitHub sees your IP address, as with any download.</p>
+    <p><strong>This website.</strong> papermail.eu has no cookies, no analytics and nothing loaded from other sites. Cloudflare hosts it and the downloads, and sees your IP address.</p>
     <p><strong>Your AI provider.</strong> AI is off until you set up a provider (Anthropic, OpenAI, Google Gemini, xAI, or a server you run yourself) and switch on the features you want. Each feature you switch on sends that provider, using your key and under its terms:</p>
     <ul>
-      <li>Sorting new mail into views: the sender, subject and a preview of up to 500 characters for each message it sorts.</li>
-      <li>Ask in search: what you type, the searches so far, your view and account names, and today's date.</li>
-      <li>Describing a rule: your description, your view, folder and account names, and today's date.</li>
-      <li>Translate: the text of the email you translate, or the part you selected, up to 12,000 characters. It goes when you click Translate, or, with auto-translate on, when you open an email in a language you haven't marked as one you read.</li>
+      <li>Sorting new mail into views: the sender, subject and a preview of up to 500 characters for each conversation it sorts, and your view names and descriptions.</li>
+      <li>Ask in search: what you type, the searches so far, your view names and descriptions, each account’s provider and address, and today’s date.</li>
+      <li>Describing a rule: your description, your view names and descriptions, your folder names, each account’s provider and address, and today’s date.</li>
+      <li>Translate: the text of the email you translate, or the part you selected, up to 12,000 characters, and the language to translate into. It goes when you click Translate, or, with auto-translate on, when you open an email in a language you haven’t marked as one you read.</li>
     </ul>
     <p>A feature you leave off sends nothing. Attachments never go to an AI provider.</p>
     <p>Papermail does not sell your data, show ads, or use your mail to train AI models.</p>
 
+    <h2 id="times">Let people pick a time</h2>
+    <p>Share free times can put times in an email as buttons. The person you write to picks one on a page at pick.papermail.eu. Inserting the times sends them to that page’s server, also if you never send the email. While Papermail runs, it asks the server every 5 minutes whether someone has picked.</p>
+    <p>From you, the server gets the event’s title and your name as you typed them, up to 12 times, whether there is a video call (the link stays out), and a fingerprint of a secret made on your computer. Papermail shows the secret to ask about a pick or answer it. Your address, the rest of the email and your calendar are not sent.</p>
+    <p>From the person who picks, it gets the time and the email address they typed. In an email to one person, the link carries their address so the page can fill it in. Browsers don’t send that part of the link when the page opens.</p>
+    <p>Anyone with the link can see the title, your name and the times, until one is picked or the times are over. They can’t see the address of whoever picked.</p>
+    <table>
+      <thead><tr><th scope="col">What</th><th scope="col">Deleted</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The picker’s address and time</th><td>When Papermail books the pick, when you turn it down, or when that time starts</td></tr>
+        <tr><th scope="row">The title, your name and the times</th><td>When Papermail books a pick, or when the last time starts, and at the latest 30 days after you inserted them. An unanswered pick keeps them until its time starts</td></tr>
+        <tr><th scope="row">The note that a link is over, and the fingerprint</th><td>30 days after that</td></tr>
+      </tbody>
+    </table>
+    <p>The data is stored in the EU. Cloudflare can restore deleted data for 30 more days. It receives each request wherever the request enters its network, and sees the IP address. The server counts requests per IP address to stop abuse, and doesn’t save IP addresses or write them to a log.</p>
+
     <h2>Google user data</h2>
-    <p>Papermail's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Papermail’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
     <h2>Revoking access</h2>
-    <p>Remove the account in Papermail's Settings. You can also revoke Papermail yourself: for Google at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, for a personal Microsoft account at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, and for iCloud by deleting the app-specific password at <a href="https://account.apple.com">account.apple.com</a>.</p>
-
-    <footer>
-      <a href="index.html">Papermail</a>
-    </footer>
+    <p>Remove the account in Papermail’s Settings. You can also revoke Papermail yourself: for Google at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, for a personal Microsoft account at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, and for iCloud by deleting the app-specific password at <a href="https://account.apple.com">account.apple.com</a>.</p>
   </main>
+
+  <footer><div class="wrap"><span>Papermail is made by Matti Savolainen.</span><a class="link" href="whats-new.html">What’s new</a><a class="link" href="privacy.html">Privacy</a><a class="link" href="terms.html">Terms</a></div></footer>
 </body>
 </html>
