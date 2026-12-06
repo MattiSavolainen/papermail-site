@@ -1,0 +1,18 @@
+# Papermail: A clean sheet for your mail
+
+> Papermail is a free desktop email client for macOS, Windows and Linux. It puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them.
+
+## Pages
+
+- [Home and downloads](https://papermail.eu/): overview and a download button for each platform
+- [Guide](https://papermail.eu/guide): shortcuts, commands, search and settings in Papermail
+- [What's new](https://papermail.eu/whats-new): dated release notes since version 0.2.0
+- [Privacy](https://papermail.eu/privacy): what Papermail accesses and who else sees your data
+- [Terms](https://papermail.eu/terms): terms of use for the app, website, image relay and pick a time page
+
+## Downloads
+
+- [macOS (Apple chip, M1 or newer)](https://papermail.eu/download/mac)
+- [Windows (64-bit)](https://papermail.eu/download/windows)
+- [Linux .deb (64-bit, Ubuntu 22.04 or newer)](https://papermail.eu/download/deb)
+- [Linux AppImage (64-bit)](https://papermail.eu/download/appimage)
