@@ -100,6 +100,7 @@ img { display: block; max-width: 100%; height: auto; }
 footer { position: relative; margin-top: -1px; background: var(--deep); color: #d4d8da; padding-block: 0 2.5rem; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid #555a5d; font-size: 1rem; }
 footer span { margin-right: auto; }
+footer :focus-visible { outline-color: var(--pale); }
 
 @media (max-width: 75rem) {
   .plane { width: 34vw; top: 9rem; right: 1.5rem; }
