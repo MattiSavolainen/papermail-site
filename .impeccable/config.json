@@ -1,0 +1,18 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html",
+          "whats-new.html"
+        ],
+        "createdAt": "2026-12-06T18:03:05.391Z",
+        "reason": "Claude, verified: the flagged sections get their inset from linked CSS the static check misses (page.css .release padding-block 2.25rem; home.css .private dl div 1.375rem, .pick 7-12rem); screenshots at 1440 and 375 px show no cramped text"
+      }
+    ]
+  }
+}
