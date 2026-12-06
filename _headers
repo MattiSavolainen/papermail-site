@@ -1,0 +1,10 @@
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# Asset file names carry no content hash, so they stay fresh for a day only.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
