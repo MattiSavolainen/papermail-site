@@ -68,6 +68,13 @@ img { display: block; max-width: 100%; height: auto; }
 .private dt { font-weight: 700; font-size: 1.375rem; letter-spacing: -0.015em; line-height: 1.25; }
 .private dd { margin-top: 0.375rem; color: var(--deep-soft); max-width: 60ch; }
 
+.faq { padding-top: 0; }
+.qa { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); border-top: 2px solid var(--deep); }
+.qa > div { padding-block: 1.625rem 1.75rem; border-bottom: 1px solid #d5d9dc; }
+.qa h3 { font-size: 1.375rem; letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; }
+.qa p { margin-top: 0.5rem; color: var(--deep-soft); max-width: 60ch; }
+.qa a { color: var(--deep); }
+
 .get { background: var(--deep); color: #fff; clip-path: polygon(0 clamp(2rem, 5vw, 5rem), 100% 0, 100% 100%, 0 100%); padding-block: clamp(8rem, 14vw, 12rem) clamp(4rem, 7vw, 6rem); }
 .get :focus-visible { outline-color: var(--pale); }
 .get h2 + p { margin-top: 1.25rem; max-width: 36rem; color: #d4d8da; }
@@ -113,6 +120,7 @@ footer :focus-visible { outline-color: var(--pale); }
 }
 @media (max-width: 52rem) {
   .day, .pick .grid, .private { grid-template-columns: minmax(0, 1fr); }
+  .qa { grid-template-columns: minmax(0, 1fr); }
   .pick .text { order: -1; }
   .files, .files.picked { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .files > div { padding: 1.5rem 0; }
