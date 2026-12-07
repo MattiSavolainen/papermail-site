@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/img/icon.png">
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://papermail.eu/#website","name":"Papermail","url":"https://papermail.eu/","description":"Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. Free for Mac, Windows and Linux.","inLanguage":"en","publisher":{"@id":"https://papermail.eu/#maker"}},{"@type":"SoftwareApplication","@id":"https://papermail.eu/#software","name":"Papermail","description":"A free email client with a built-in calendar for Mac, Windows and Linux. Works with Gmail, Outlook, iCloud and other IMAP mail.","url":"https://papermail.eu/","image":"https://papermail.eu/assets/img/icon.png","screenshot":["https://papermail.eu/assets/img/mail.webp","https://papermail.eu/assets/img/week.webp","https://papermail.eu/assets/img/pick.webp"],"applicationCategory":"CommunicationApplication","operatingSystem":"macOS, Windows, Linux","releaseNotes":"https://papermail.eu/whats-new","softwareHelp":{"@type":"WebPage","url":"https://papermail.eu/guide"},"featureList":["Gmail, Outlook, iCloud and other IMAP accounts in one window","Calendar over your mail, with every account's calendars","Share free times so people can pick a meeting time","Tracking pixels removed from incoming mail","Images load through a relay so senders do not see your IP address","Optional AI sorting, translation and Ask with your own key"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://papermail.eu/#download"},"author":{"@id":"https://papermail.eu/#maker"},"publisher":{"@id":"https://papermail.eu/#maker"}},{"@type":"Person","name":"Matti Savolainen","@id":"https://papermail.eu/#maker"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://papermail.eu/#website","name":"Papermail","url":"https://papermail.eu/","description":"Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. Free for Mac, Windows and Linux.","inLanguage":"en","publisher":{"@id":"https://papermail.eu/#maker"}},{"@type":"SoftwareApplication","@id":"https://papermail.eu/#software","name":"Papermail","description":"A free email client with a built-in calendar for Mac, Windows and Linux. Works with Gmail, Outlook, iCloud and other IMAP mail.","url":"https://papermail.eu/","image":"https://papermail.eu/assets/img/icon.png","screenshot":["https://papermail.eu/assets/img/mail.webp","https://papermail.eu/assets/img/week.webp","https://papermail.eu/assets/img/pick.webp"],"applicationCategory":"CommunicationApplication","operatingSystem":"macOS, Windows, Linux","releaseNotes":"https://papermail.eu/whats-new","softwareHelp":{"@type":"WebPage","url":"https://papermail.eu/guide"},"featureList":["Gmail, Outlook, iCloud and other IMAP accounts in one window","Calendar over your mail, with every account's calendars","Share free times so people can pick a meeting time","Tracking pixels removed from incoming mail","Images load through a relay so senders do not see your IP address","Optional AI sorting, translation, Ask in search and rule drafting with your own key"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://papermail.eu/#download"},"sameAs":["https://github.com/papermail-app"],"author":{"@id":"https://papermail.eu/#maker"},"publisher":{"@id":"https://papermail.eu/#maker"}},{"@type":"Person","name":"Matti Savolainen","@id":"https://papermail.eu/#maker"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@
     <div class="wrap">
       <div class="hero-copy">
         <h1>A clean sheet for your mail.</h1>
-        <p>Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. It’s free.</p>
+        <p>Papermail puts your Gmail, Outlook and iCloud accounts in one window, with your day beside them. It’s free for Mac, Windows and Linux.</p>
         <div class="act">
           <a class="button" id="main-download" href="/download/mac">Download for Mac</a>
           <a class="link" href="#download">Other versions</a>
@@ -86,7 +86,7 @@
         <dl>
           <div><dt>Tracking pixels are removed</dt><dd>Senders use hidden images to learn when you open an email. A shield beside the date shows how many Papermail took out.</dd></div>
           <div><dt>Senders don’t see your IP address</dt><dd>Images load through Papermail’s relay, so a sender can’t tell where you are. You can turn this off.</dd></div>
-          <div><dt>AI is off until you set it up</dt><dd>Sorting, translation and Ask work with your own key from a provider you choose; with a small model, sorting 100 emails a day costs under 20 cents a month. Each one you leave off sends nothing.</dd></div>
+          <div><dt>AI is off until you set it up</dt><dd>Four features use it: sorting, translation, Ask in search, and drafting a rule from your words. They work with your own key from a provider you choose, and each one you leave off sends nothing. With a small model, sorting 100 emails a day costs under 20 cents a month.</dd></div>
         </dl>
       </div>
     </section>
@@ -133,6 +133,8 @@
       var mobile = /iPhone|iPad|Android|Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
       var os = mobile || /CrOS/.test(ua) ? '' : /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : '';
       if (!os) { b.href = '#download'; b.textContent = 'See the downloads'; other.remove(); return; }
+      // An Intel Mac can't run it, so a Mac visitor sees that before the download.
+      if (os === 'mac') { document.querySelector('.beta').textContent = 'Papermail is in beta. It needs a Mac with an Apple chip, M1 or newer.'; }
       var files = document.querySelector('.files'), mine = files.querySelector('[data-os="' + os + '"]'), button = mine.querySelector('.button');
       b.href = button.href; b.textContent = button.textContent; other.textContent = 'Other versions';
       var rest = document.createElement('div'), title = document.createElement('h3');
