@@ -52,7 +52,6 @@
       <li><strong>Read, compose, send and modify mail</strong> (<code>gmail.modify</code>): to download your messages, send the messages you write, and archive, label, trash and mark them read when you ask. Accounts added with Papermail 0.5.0 or earlier also granted <code>gmail.send</code>, which Papermail uses only to send the messages you write.</li>
       <li><strong>Calendar events and your list of calendars</strong> (<code>calendar.events</code>, <code>calendar.calendarlist.readonly</code>): when you connect Google Calendar, to show your events, create and change them, and answer invitations.</li>
       <li><strong>Change your calendar list</strong> (<code>calendar.calendarlist</code>): when you remove a shared or subscribed calendar from your list.</li>
-      <li><strong>Manage your calendars</strong> (<code>calendar.calendars</code>): when you delete a calendar you own.</li>
       <li><strong>Files Papermail creates in Google Drive</strong> (<code>drive.file</code>): when you send a large attachment as a link. Papermail uploads it to a Papermail folder in your Drive and can see only the files it created.</li>
     </ul>
     <p>For a Microsoft account, Papermail asks Microsoft for:</p>
@@ -90,6 +89,7 @@
     </ul>
     <p>A feature you leave off sends nothing. Attachments never go to an AI provider.</p>
     <p>Papermail does not sell your data, show ads, or use your mail to train AI models.</p>
+    <p>The AI providers Papermail offers don’t train their models on what you send through their APIs: Anthropic, OpenAI and xAI by default, and Google Gemini with a key from a Google Cloud project that has billing turned on. With a free Gemini key, outside the EU, the UK and Switzerland, Google may use what you send to improve its products, so Settings&nbsp;&gt;&nbsp;AI asks for a billed key. A server you set up yourself is under your control.</p>
 
     <h2 id="times">Let people pick a time</h2>
     <p>Share free times can put times in an email as buttons. The person you write to picks one on a page at pick.papermail.eu. Inserting the times sends them to that page’s server, also if you never send the email. While Papermail runs, it asks the server every 5 minutes whether someone has picked.</p>
@@ -108,6 +108,7 @@
 
     <h2>Google user data</h2>
     <p>Papermail’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Papermail keeps Google data on your computer, in its data folder and in your system’s credential store, and reaches Google only over encrypted connections (HTTPS). Your computer account protects the data folder, and so does disk encryption if you turn it on (FileVault on a Mac, BitLocker on Windows). The data stays until you remove the account, which deletes it from your computer and asks Google to revoke Papermail’s access. What leaves your computer, and for whom, is listed under Who else sees your data and Let people pick a time.</p>
 
     <h2>Revoking access</h2>
     <p>Remove the account in Papermail’s Settings. You can also revoke Papermail yourself: for Google at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, for a personal Microsoft account at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>, and for iCloud by deleting the app-specific password at <a href="https://account.apple.com">account.apple.com</a>.</p>
