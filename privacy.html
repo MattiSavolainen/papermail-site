@@ -50,7 +50,7 @@
     <p>For a Google account, Papermail asks Google for these permissions. The first comes with adding the account; each of the others is asked for the first time you use the feature that needs it.</p>
     <ul>
       <li><strong>Read, compose, send and modify mail</strong> (<code>gmail.modify</code>): to download your messages, send the messages you write, and archive, label, trash and mark them read when you ask. Accounts added with Papermail 0.5.0 or earlier also granted <code>gmail.send</code>, which Papermail uses only to send the messages you write.</li>
-      <li><strong>Calendar events and your list of calendars</strong> (<code>calendar.events</code>, <code>calendar.calendarlist.readonly</code>): when you connect Google Calendar, to show your events, create and change them, and answer invitations.</li>
+      <li><strong>Calendar events and your list of calendars</strong> (<code>calendar.events.readonly</code>, <code>calendar.events.owned</code>, <code>calendar.calendarlist.readonly</code>): when you connect Google Calendar. Papermail shows the events of every calendar on your list, and creates, changes and answers events only on calendars you own.</li>
       <li><strong>Change your calendar list</strong> (<code>calendar.calendarlist</code>): when you remove a shared or subscribed calendar from your list.</li>
       <li><strong>Files Papermail creates in Google Drive</strong> (<code>drive.file</code>): when you send a large attachment as a link. Papermail uploads it to a Papermail folder in your Drive and can see only the files it created.</li>
     </ul>
