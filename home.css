@@ -27,7 +27,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .top { display: flex; align-items: center; gap: 1.75rem; padding-block: 1.25rem; position: relative; }
 .brand { display: flex; align-items: center; margin-right: auto; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; min-height: 2.75rem; }
-.brand .word { width: auto; height: 2.5rem; margin-bottom: 0.375rem; }
+.brand .word { width: auto; height: 2.5rem; margin-bottom: 0.375rem; object-fit: contain; object-position: left; }
 .top .link { font-size: 1.0625rem; white-space: nowrap; }
 /* Text links that stand alone take a full-height tap. */
 .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -40,7 +40,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* The sky, with a paper plane flying up across it. */
 .hero { position: relative; isolation: isolate; background: var(--sky); padding-bottom: clamp(9rem, 24vw, 21rem); overflow: hidden; }
-.plane { position: absolute; z-index: -1; right: calc((100vw - 74rem) / 2); top: 9rem; width: 29rem; }
+.plane { position: absolute; z-index: -1; right: calc((100vw - 74rem) / 2); top: 11.5rem; width: 39rem; }
 .hero-copy { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4rem); max-width: 52rem; }
 .hero-copy > p:not(.beta) { margin-top: 1.5rem; max-width: 33rem; font-size: 1.3125rem; line-height: 1.45; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
@@ -110,12 +110,12 @@ footer span { margin-right: auto; }
 footer :focus-visible { outline-color: var(--pale); }
 
 @media (max-width: 75rem) {
-  .plane { width: 34vw; top: 9rem; right: 1.5rem; }
+  .plane { width: 42vw; right: 1.5rem; }
 }
 @media (max-width: 62rem) {
   .files { gap: 2.5rem; }
   .files > div + div::before { left: -1.25rem; }
-  .plane { width: 28vw; }
+  .plane { width: 38vw; }
   .hero-copy > p:not(.beta) { max-width: min(33rem, 56vw); }
 }
 @media (max-width: 52rem) {
@@ -126,24 +126,27 @@ footer :focus-visible { outline-color: var(--pale); }
   .files > div { padding: 1.5rem 0; }
   .files > div + div { border-top: 1px solid #555a5d; }
   .files > div + div::before { content: none; }
-  .plane { top: 11rem; width: 25vw; }
+  .plane { width: 34vw; }
 }
 @media (max-width: 34rem) {
-  .plane { top: auto; bottom: calc(clamp(9rem, 24vw, 21rem) + 1.25rem); right: 1.25rem; width: 5rem; }
+  .plane { top: auto; bottom: calc(clamp(9rem, 24vw, 21rem) + 1.25rem); right: 1.25rem; width: 8.5rem; }
   .beta { max-width: 12rem; }
   .hero-copy > p:not(.beta) { max-width: none; }
   .pick .window { padding-bottom: 0.75rem; background: #fff; }
   .wrap { width: calc(100% - 2.5rem); }
   .top { gap: 1.25rem; }
+  .brand .word { height: 1.75rem; }
   .act .button { width: 100%; justify-content: center; }
 }
 @media (max-width: 26rem) {
-  .brand .word { height: 2rem; }
-}
-@media (max-width: 22rem) {
   .top { gap: 0.875rem; }
-  .brand .word { height: 1.75rem; }
+  .brand .word { height: 1.5rem; }
   .top .link { font-size: 1rem; }
+}
+/* The narrowest phones: the menu gives up Download so the logo keeps its size. */
+@media (max-width: 22.5rem) {
+  .top .link:last-child { display: none; }
+  .plane { width: 6.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
